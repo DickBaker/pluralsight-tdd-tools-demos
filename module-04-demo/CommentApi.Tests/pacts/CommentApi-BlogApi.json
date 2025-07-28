@@ -1,0 +1,152 @@
+{
+  "consumer": {
+    "name": "CommentApi"
+  },
+  "interactions": [
+    {
+      "description": "A request for a non-existent blog post",
+      "pending": false,
+      "providerStates": [
+        {
+          "name": "Post with ID 999 does not exist"
+        }
+      ],
+      "request": {
+        "headers": {
+          "Accept": [
+            "application/json"
+          ]
+        },
+        "method": "GET",
+        "path": "/api/posts/999"
+      },
+      "response": {
+        "status": 404
+      },
+      "type": "Synchronous/HTTP"
+    },
+    {
+      "description": "A request for an existing blog post",
+      "pending": false,
+      "providerStates": [
+        {
+          "name": "Post with ID 1 exists"
+        }
+      ],
+      "request": {
+        "headers": {
+          "Accept": [
+            "application/json"
+          ]
+        },
+        "method": "GET",
+        "path": "/api/posts/1"
+      },
+      "response": {
+        "body": {
+          "content": {
+            "body": "Test-Driven Development is a practice that can improve your code quality and design...",
+            "commentsEnabled": true,
+            "id": 1,
+            "title": "Getting Started with TDD"
+          },
+          "contentType": "application/json",
+          "encoded": false
+        },
+        "headers": {
+          "Content-Type": [
+            "application/json"
+          ]
+        },
+        "status": 200
+      },
+      "type": "Synchronous/HTTP"
+    },
+    {
+      "description": "A request for an existing blog post with comments disabled",
+      "pending": false,
+      "providerStates": [
+        {
+          "name": "Post with ID 2 has comments disabled"
+        }
+      ],
+      "request": {
+        "headers": {
+          "Accept": [
+            "application/json"
+          ]
+        },
+        "method": "GET",
+        "path": "/api/posts/2"
+      },
+      "response": {
+        "body": {
+          "content": {
+            "body": "Command Query Responsibility Segregation (CQRS) is a pattern that separates read and update operations...",
+            "commentsEnabled": false,
+            "id": 2,
+            "title": "CQRS Pattern in .NET"
+          },
+          "contentType": "application/json",
+          "encoded": false
+        },
+        "headers": {
+          "Content-Type": [
+            "application/json"
+          ]
+        },
+        "status": 200
+      },
+      "type": "Synchronous/HTTP"
+    },
+    {
+      "description": "A request for an existing blog post with comments enabled",
+      "pending": false,
+      "providerStates": [
+        {
+          "name": "Post with ID 3 has comments enabled"
+        }
+      ],
+      "request": {
+        "headers": {
+          "Accept": [
+            "application/json"
+          ]
+        },
+        "method": "GET",
+        "path": "/api/posts/3"
+      },
+      "response": {
+        "body": {
+          "content": {
+            "body": "With .NET 6+, you can build lightweight APIs using the minimal API approach...",
+            "commentsEnabled": true,
+            "id": 3,
+            "title": "Building Minimal APIs"
+          },
+          "contentType": "application/json",
+          "encoded": false
+        },
+        "headers": {
+          "Content-Type": [
+            "application/json"
+          ]
+        },
+        "status": 200
+      },
+      "type": "Synchronous/HTTP"
+    }
+  ],
+  "metadata": {
+    "pactRust": {
+      "ffi": "0.4.27",
+      "models": "1.2.8"
+    },
+    "pactSpecification": {
+      "version": "4.0"
+    }
+  },
+  "provider": {
+    "name": "BlogApi"
+  }
+}

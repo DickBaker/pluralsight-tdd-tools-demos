@@ -1,0 +1,73 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: blogdb
+    environment:
+      POSTGRES_DB: blogdb
+      POSTGRES_USER: bloguser
+      POSTGRES_PASSWORD: blogpass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bloguser -d blogdb"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  blogapi:
+    build:
+      context: .
+      dockerfile: BlogApi/Dockerfile
+    container_name: blogapi
+    ports:
+      - "5256:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Host=postgres;Database=blogdb;Username=bloguser;Password=blogpass
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8080/api/posts || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  commentapi:
+    build:
+      context: .
+      dockerfile: CommentApi/Dockerfile
+    container_name: commentapi
+    ports:
+      - "5274:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - BlogApiBaseUrl=http://blogapi:8080
+    depends_on:
+      - blogapi
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8080/api/posts/1/comments || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  blog-ui:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: blog-ui
+    ports:
+      - "3000:3000"
+    depends_on:
+      - blogapi
+      - commentapi
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:3000 || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  postgres_data:
