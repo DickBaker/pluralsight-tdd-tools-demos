@@ -2,8 +2,8 @@ namespace BlogApi.Domain;
 
 public class InMemoryBlogPostRepository : IBlogPostRepository
 {
-    private readonly List<BlogPost> _posts = new();
-    private int _nextId = 1;
+    readonly List<BlogPost> _posts = [];
+    int _nextId = 1;
 
     public async Task<BlogPost> CreateAsync(BlogPost post)
     {
@@ -14,7 +14,7 @@ public class InMemoryBlogPostRepository : IBlogPostRepository
 
     public async Task<BlogPost?> GetByIdAsync(int id)
     {
-        var post = _posts.FirstOrDefault(p => p.Id == id);
+        BlogPost? post = _posts.FirstOrDefault(p => p.Id == id);
         return await Task.FromResult(post);
     }
 }

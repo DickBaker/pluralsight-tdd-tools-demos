@@ -1,7 +1,7 @@
 using BlogApi.Domain;
 using Shouldly;
 
-namespace BlocApi.Tests.Domain;
+namespace BlogApi.Tests.Domain;
 
 public class InMemoryBlogPostRepositoryTests
 {
@@ -13,12 +13,11 @@ public class InMemoryBlogPostRepositoryTests
         var post = new BlogPost { Title = "Test Title", Body = "Test Body" };
 
         // Act
-        var result = await repository.CreateAsync(post);
+        BlogPost result = await repository.CreateAsync(post);
 
         // Assert
         result.ShouldNotBeNull();
-        result.Id.ShouldNotBeNull();
-        result.Id.Value.ShouldBeGreaterThan(0);
+        result.Id.ShouldBeGreaterThan(0);
         result.Title.ShouldBe("Test Title");
         result.Body.ShouldBe("Test Body");
     }
@@ -32,11 +31,10 @@ public class InMemoryBlogPostRepositoryTests
         var post2 = new BlogPost { Title = "Post 2", Body = "Body 2" };
 
         // Act
-        var result1 = await repository.CreateAsync(post1);
-        var result2 = await repository.CreateAsync(post2);
+        BlogPost result1 = await repository.CreateAsync(post1);
+        BlogPost result2 = await repository.CreateAsync(post2);
 
         // Assert
-        result1.Id.ShouldNotBe(result2.Id);
         result2.Id.ShouldBe(result1.Id + 1);
     }
 
@@ -46,10 +44,10 @@ public class InMemoryBlogPostRepositoryTests
         // Arrange
         var repository = new InMemoryBlogPostRepository();
         var post = new BlogPost { Title = "Test Title", Body = "Test Body" };
-        var createdPost = await repository.CreateAsync(post);
+        BlogPost createdPost = await repository.CreateAsync(post);
 
         // Act
-        var result = await repository.GetByIdAsync(createdPost.Id!.Value);
+        BlogPost? result = await repository.GetByIdAsync(createdPost.Id);
 
         // Assert
         result.ShouldNotBeNull();
@@ -65,7 +63,7 @@ public class InMemoryBlogPostRepositoryTests
         var repository = new InMemoryBlogPostRepository();
 
         // Act
-        var result = await repository.GetByIdAsync(999);
+        BlogPost? result = await repository.GetByIdAsync(999);
 
         // Assert
         result.ShouldBeNull();

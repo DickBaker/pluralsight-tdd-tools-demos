@@ -8,9 +8,9 @@ namespace BlogApi.Tests.Endpoints;
 
 public class BlogPostEndpointsTests : IClassFixture<TestWebApplicationFactory>
 {
-    private readonly TestWebApplicationFactory _factory;
-    private readonly HttpClient _client;
-    private readonly JsonSerializerOptions _jsonOptions;
+    readonly TestWebApplicationFactory _factory;
+    readonly HttpClient _client;
+    readonly JsonSerializerOptions _jsonOptions;
 
     public BlogPostEndpointsTests(TestWebApplicationFactory factory)
     {
@@ -22,7 +22,6 @@ public class BlogPostEndpointsTests : IClassFixture<TestWebApplicationFactory>
             PropertyNamingPolicy = JsonNamingPolicy.CamelCase
         };
     }
-
 
     [Fact]
     public async Task CreatePost_ShouldReturnCreatedWithBlogPost()
@@ -36,19 +35,18 @@ public class BlogPostEndpointsTests : IClassFixture<TestWebApplicationFactory>
             "application/json");
 
         // WHEN I send a POST request to "/api/posts" with the blog post data
-        var response = await _client.PostAsync("/api/posts", content);
+        HttpResponseMessage response = await _client.PostAsync("/api/posts", content);
 
         // THEN the response status code should be 201
         response.StatusCode.ShouldBe(HttpStatusCode.Created);
         var responseBody = await response.Content.ReadAsStringAsync();
-        var post = JsonSerializer.Deserialize<BlogPost>(responseBody, _jsonOptions);
+        BlogPost? post = JsonSerializer.Deserialize<BlogPost>(responseBody, _jsonOptions);
 
         // AND the response body should contain the created blog post
         post.ShouldNotBeNull();
 
         // AND the created blog post should have an id
-        post.Id.ShouldNotBeNull();
-
+        post.Id.ShouldBeGreaterThan(0);
         post.Title.ShouldBe("My First Post");
         post.Body.ShouldBe("This is the content of my first post");
     }
@@ -58,17 +56,17 @@ public class BlogPostEndpointsTests : IClassFixture<TestWebApplicationFactory>
     {
         // Arrange - Set up test data directly in repository
         var testPost = new BlogPost { Title = "Get Test Title", Body = "Get Test Body" };
-        var createdPost = await _factory.Repository.CreateAsync(testPost);
-        var postId = createdPost.Id!.Value;
+        BlogPost createdPost = await _factory.Repository.CreateAsync(testPost);
+        var postId = createdPost.Id;
 
         // Act - Get the post by ID
-        var response = await _client.GetAsync($"/api/posts/{postId}");
+        HttpResponseMessage response = await _client.GetAsync($"/api/posts/{postId}");
 
         // Assert
         response.StatusCode.ShouldBe(HttpStatusCode.OK);
 
         var responseBody = await response.Content.ReadAsStringAsync();
-        var retrievedPost = JsonSerializer.Deserialize<BlogPost>(responseBody, _jsonOptions);
+        BlogPost? retrievedPost = JsonSerializer.Deserialize<BlogPost>(responseBody, _jsonOptions);
 
         retrievedPost.ShouldNotBeNull();
         retrievedPost.Id.ShouldBe(postId);
@@ -83,7 +81,7 @@ public class BlogPostEndpointsTests : IClassFixture<TestWebApplicationFactory>
         var nonExistentId = 999;
 
         // Act
-        var response = await _client.GetAsync($"/api/posts/{nonExistentId}");
+        HttpResponseMessage response = await _client.GetAsync($"/api/posts/{nonExistentId}");
 
         // Assert
         response.StatusCode.ShouldBe(HttpStatusCode.NotFound);

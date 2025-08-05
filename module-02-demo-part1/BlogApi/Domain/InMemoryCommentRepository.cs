@@ -2,8 +2,8 @@ namespace BlogApi.Domain;
 
 public class InMemoryCommentRepository : ICommentRepository
 {
-    private readonly List<Comment> _comments = [];
-    private int _nextId = 1;
+    readonly List<Comment> _comments = [];
+    int _nextId = 1;
 
     public async Task<Comment> CreateAsync(Comment comment)
     {

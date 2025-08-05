@@ -5,7 +5,7 @@ namespace BlogApi.Tests.Domain;
 
 public class InMemoryCommentRepositoryTests
 {
-    private Comment _defaultComment = new Comment
+    Comment _defaultComment = new()
     {
         PostId = 123,
         Author = "Andy Watt",
@@ -14,15 +14,15 @@ public class InMemoryCommentRepositoryTests
     };
 
     // Three comments for PostId 123
-    private Comment _comment1 = new Comment { PostId = 123, Author = "John Doe", Content = "Excellent article!", CreatedAt = new DateTime(2025, 6, 28) };
-    private Comment _comment2 = new Comment { PostId = 123, Author = "Jane Smith", Content = "Very informative, thanks!", CreatedAt = new DateTime(2025, 6, 29) };
-    private Comment _comment3 = new Comment { PostId = 123, Author = "Bob Wilson", Content = "I learned a lot from this.", CreatedAt = new DateTime(2025, 6, 30) };
+    Comment _comment1 = new() { PostId = 123, Author = "John Doe", Content = "Excellent article!", CreatedAt = new DateTime(2025, 6, 28) };
+    Comment _comment2 = new() { PostId = 123, Author = "Jane Smith", Content = "Very informative, thanks!", CreatedAt = new DateTime(2025, 6, 29) };
+    Comment _comment3 = new() { PostId = 123, Author = "Bob Wilson", Content = "I learned a lot from this.", CreatedAt = new DateTime(2025, 6, 30) };
 
     // Two comments for PostId 456
-    private Comment _comment4 = new Comment { PostId = 456, Author = "Alice Johnson", Content = "Different topic but great read.", CreatedAt = new DateTime(2025, 6, 27) };
-    private Comment _comment5 = new Comment { PostId = 456, Author = "Charlie Brown", Content = "Looking forward to more posts like this.", CreatedAt = new DateTime(2025, 6, 28) };
+    Comment _comment4 = new() { PostId = 456, Author = "Alice Johnson", Content = "Different topic but great read.", CreatedAt = new DateTime(2025, 6, 27) };
+    Comment _comment5 = new() { PostId = 456, Author = "Charlie Brown", Content = "Looking forward to more posts like this.", CreatedAt = new DateTime(2025, 6, 28) };
 
-    private async Task SeedRepositoryWithTestComments(InMemoryCommentRepository repository)
+    async Task SeedRepositoryWithTestComments(InMemoryCommentRepository repository)
     {
         await repository.CreateAsync(_comment1);
         await repository.CreateAsync(_comment2);

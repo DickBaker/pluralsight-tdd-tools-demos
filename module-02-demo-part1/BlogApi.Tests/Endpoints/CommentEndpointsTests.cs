@@ -1,27 +1,25 @@
 using System.Net;
-using System.Runtime.CompilerServices;
 using System.Text;
 using System.Text.Json;
 using BlogApi.Domain;
-using BlogApi.Tests.Domain;
 using Shouldly;
 
 namespace BlogApi.Tests.Endpoints;
 
 public class CommentEndpointsTests : IClassFixture<TestWebApplicationFactory>
 {
-    private readonly TestWebApplicationFactory _factory;
-    private readonly HttpClient _client;
-    private readonly JsonSerializerOptions _jsonOptions;
+    readonly TestWebApplicationFactory _factory;
+    readonly HttpClient _client;
+    readonly JsonSerializerOptions _jsonOptions;
 
     // Three comments for PostId 1
-    private Comment _comment1 = new Comment { PostId = 1, Author = "John Doe", Content = "Excellent article!", CreatedAt = new DateTime(2025, 6, 28) };
-    private Comment _comment2 = new Comment { PostId = 1, Author = "Jane Smith", Content = "Very informative, thanks!", CreatedAt = new DateTime(2025, 6, 29) };
-    private Comment _comment3 = new Comment { PostId = 1, Author = "Bob Wilson", Content = "I learned a lot from this.", CreatedAt = new DateTime(2025, 6, 30) };
+    Comment _comment1 = new() { PostId = 1, Author = "John Doe", Content = "Excellent article!", CreatedAt = new DateTime(2025, 6, 28) };
+    Comment _comment2 = new() { PostId = 1, Author = "Jane Smith", Content = "Very informative, thanks!", CreatedAt = new DateTime(2025, 6, 29) };
+    Comment _comment3 = new() { PostId = 1, Author = "Bob Wilson", Content = "I learned a lot from this.", CreatedAt = new DateTime(2025, 6, 30) };
 
     // Two comments for PostId 2
-    private Comment _comment4 = new Comment { PostId = 2, Author = "Alice Johnson", Content = "Different topic but great read.", CreatedAt = new DateTime(2025, 6, 27) };
-    private Comment _comment5 = new Comment { PostId = 2, Author = "Charlie Brown", Content = "Looking forward to more posts like this.", CreatedAt = new DateTime(2025, 6, 28) };
+    Comment _comment4 = new() { PostId = 2, Author = "Alice Johnson", Content = "Different topic but great read.", CreatedAt = new DateTime(2025, 6, 27) };
+    Comment _comment5 = new() { PostId = 2, Author = "Charlie Brown", Content = "Looking forward to more posts like this.", CreatedAt = new DateTime(2025, 6, 28) };
 
 
     public CommentEndpointsTests(TestWebApplicationFactory factory)
@@ -35,7 +33,7 @@ public class CommentEndpointsTests : IClassFixture<TestWebApplicationFactory>
         };
     }
 
-    private async Task SeedRepositoryWithTestComments(ICommentRepository repository)
+    async Task SeedRepositoryWithTestComments(ICommentRepository repository)
     {
         await repository.CreateAsync(_comment1);
         await repository.CreateAsync(_comment2);
@@ -45,7 +43,7 @@ public class CommentEndpointsTests : IClassFixture<TestWebApplicationFactory>
     }
 
     [Fact]
-    public async Task CreateComment_ShouldReturnnCreatedComment()
+    public async Task CreateComment_ShouldReturnCreatedComment()
     {
         var commentData = new
         {

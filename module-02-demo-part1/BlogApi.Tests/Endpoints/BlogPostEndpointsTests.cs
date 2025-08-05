@@ -8,9 +8,9 @@ namespace BlogApi.Tests.Endpoints;
 
 public class BlogPostEndpointsTests : IClassFixture<TestWebApplicationFactory>
 {
-    private readonly TestWebApplicationFactory _factory;
-    private readonly HttpClient _client;
-    private readonly JsonSerializerOptions _jsonOptions;
+    readonly TestWebApplicationFactory _factory;
+    readonly HttpClient _client;
+    readonly JsonSerializerOptions _jsonOptions;
 
     public BlogPostEndpointsTests(TestWebApplicationFactory factory)
     {

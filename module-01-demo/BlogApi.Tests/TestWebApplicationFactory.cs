@@ -7,13 +7,11 @@ namespace BlogApi.Tests;
 
 public class TestWebApplicationFactory : WebApplicationFactory<Program>
 {
-    private IBlogPostRepository? _repository;
+    IBlogPostRepository? _repository;
 
     public IBlogPostRepository Repository => _repository ??= Services.GetRequiredService<IBlogPostRepository>();
 
-    protected override void ConfigureWebHost(IWebHostBuilder builder)
-    {
+    protected override void ConfigureWebHost(IWebHostBuilder builder) =>
         // Set environment to Testing to avoid any production configurations
         builder.UseEnvironment("Testing");
-    }
 }

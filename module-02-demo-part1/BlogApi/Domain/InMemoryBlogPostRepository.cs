@@ -2,8 +2,8 @@ namespace BlogApi.Domain;
 
 public class InMemoryBlogPostRepository : IBlogPostRepository
 {
-    private readonly List<BlogPost> _posts = [];
-    private int _nextId = 1;
+    readonly List<BlogPost> _posts = [];
+    int _nextId = 1;
 
     public InMemoryBlogPostRepository()
     {
@@ -11,7 +11,7 @@ public class InMemoryBlogPostRepository : IBlogPostRepository
         SeedDemoData();
     }
 
-    private void SeedDemoData()
+    void SeedDemoData()
     {
         var posts = new[]
         {
